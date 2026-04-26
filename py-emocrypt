@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+
+import cryptbanner
+import emo_encode
+import emo_decode
+print(r"""                                                     _
+ _ __  _   _        ___ _ __ ___   ___   ___ _ __ _   _ _ __ | |_
+| '_ \| | | |_____ / _ \ '_ ` _ \ / _ \ / __| '__| | | | '_ \| __|
+| |_) | |_| |_____|  __/ | | | | | (_) | (__| |  | |_| | |_) | |_
+| .__/ \__, |      \___|_| |_| |_|\___/ \___|_|   \__, | .__/ \__|
+|_|    |___/                                      |___/|_|
+
+""") 
+cryptbanner.print_lyrics("[INFO] \nl'outil py-emocrypt est u outil principalement de mappage utilisant les émojis pour mapper des lettres l'usage de cet outils à des buts malveillants n'est et ne sera pas à la charge du devellopeur \n[INFO] ") 
+
+print("-----------------------------------------------------------")
+print("""                      [OPTIONS]                         """)
+print("""            [1] chffrer des caractères [1]              """)
+print("""          [2]  déchiffrer des caractères [2]            """)
+print("""          [3]         [QUITTER]          [3] """)
+print("-----------------------------------------------------------")
+
+def main():
+    option = input("\nvotre option \nEmo-crypt > ")
+    if  option=="1" : 
+        strings = input("Entrer les caractères  à encoder ...\nEmo-crypt >")
+        
+        def ChoixAndVerifEncode(strings):
+            chiff_choice =input("\n[choix]  veuillez choisir entre chiffrement avec salt (1) ou  pas (0)  [choix] \nEmo-cryupt >")
+            if chiff_choice =="1":
+                emo_encode.encode_strings_salt(strings)
+            elif chiff_choice == "0":
+                emo_encode.encode_strings_simple(strings)
+            else: 
+                ChoixAndVerifEncode(strings)
+
+        ChoixAndVerifEncode(strings)
+
+
+    elif option=="2":
+        dechiff_cipher = input("entrez le cipher à décoder \nEmo-crypt >") 
+        dechiff_choice= input(f"[choix] veuillez choisir entre un déchiffrement avec salt(1) ou pas (0) [choix]  \n\nEmo-crypt  >")
+        def ChoixAndVerifDecode(strings):
+             if dechiff_choice =="1":
+                 emo_decode.decode_salt(strings)
+             elif dechiff_choice == "0":
+                 emo_decode.decode_simple(strings)
+             else:
+                 ChoixAndVerifDecode(strings)
+            
+        ChoixAndVerifDecode(dechiff_cipher)
+
+main() 
